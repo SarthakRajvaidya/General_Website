@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy New Year Roshani ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<style>
+/* GENERAL */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#ffbad2,#ffd0e6,#ffe5f6);
+    overflow-x:hidden;
+}
+.hidden{display:none;}
+.page{padding:40px;animation:fadeIn 1.4s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+.card{
+    background:white;
+    padding:30px;
+    margin:auto;
+    border-radius:22px;
+    max-width:750px;
+    box-shadow:0 6px 25px rgba(0,0,0,0.15);
+}
+h1{color:#ff2f77;text-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.btn{
+    padding:14px 30px;
+    background:#ff2f77;
+    color:white;border:none;border-radius:30px;
+    font-size:1.1rem;cursor:pointer;transition:.3s;
+}
+.btn:hover{transform:scale(1.07);}
+input{
+    padding:10px;border-radius:8px;border:none;width:60%;font-size:1rem;
+}
+
+/* YEAR TRANSITION */
+#yearText{
+  display:inline-block;
+  transition: all 1s ease-in-out;
+  opacity:1;
+  font-weight:bold;
+}
+.fade-out{
+  opacity:0;
+  transform: translateY(-20px);
+}
+.fade-in{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* NAV BAR */
+nav{
+    background:white;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    padding:15px 0;
+    position:sticky;top:0;z-index:999;
+}
+nav ul{
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-wrap:wrap;
+    justify-content:center;gap:25px;
+}
+nav li{
+    font-size:1.1rem;
+    font-weight:600;color:#ff2f77;
+    cursor:pointer;
+}
+nav li:hover{transform:scale(1.1);}
+
+/* MUSIC BUTTON */
+#musicBtn{
+    position:fixed;top:20px;left:20px;
+    background:#ff2f77;color:white;border:none;
+    padding:12px 18px;border-radius:50px;cursor:pointer;
+    z-index:2000;font-size:1.2rem;
+}
+
+/* FIREWORKS */
+.firework{
+    position:fixed;width:6px;height:6px;
+    background:white;border-radius:50%;
+    pointer-events:none;animation:explode 800ms ease-out forwards;
+    z-index:3000;
+}
+@keyframes explode{
+    from{opacity:1;}
+    to{transform:scale(6);opacity:0;}
+}
+
+/* PETALS */
+.petal{
+    position:fixed;top:-20px;font-size:22px;
+    animation:floating 6s linear infinite;
+}
+@keyframes floating{
+    to{transform:translateY(120vh) rotate(360deg);opacity:0;}
+}
+
+/* GREETING CARD FOLDING */
+.card-container{
+    perspective:2000px;
+    margin:auto;
+    margin-top:40px;
+    width:330px;
+    height:450px;
+}
+.greeting-card{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform 1.2s;
+    cursor:pointer;
+}
+.greeting-card.open{
+    transform:rotateY(-180deg);
+}
+
+.card-front, .card-back{
+    position:absolute;
+    width:100%;height:100%;
+    backface-visibility:hidden;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.card-front{
+    background: linear-gradient(135deg, #ff79a8, #ffc8dd);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    padding:20px;
+}
+.card-front h2{
+    font-size:1.8rem;
+}
+
+.card-back{
+    background:white;
+    transform:rotateY(180deg);
+    padding:30px;
+    font-size:1.2rem;
+    color:#ff2f77;
+    line-height:1.8;
+}
+
+/* PHOTO GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;margin-top:25px;
+}
+.gallery img{
+    width:100%;
+    border-radius:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+</style>
+</head>
+<body>
+
+<!-- MUSIC CONTROL -->
+<button id="musicBtn">🎵</button>
+<audio id="bgMusic" loop>
+    <source src="piano.mp3" type="audio/mpeg" />
+</audio>
+
+<!-- NAV BAR -->
+<nav id="navbar" class="hidden">
+    <ul>
+        <li onclick="showPage('page1')">Home</li>
+        <li onclick="showPage('page2')">Messages</li>
+        <li onclick="showPage('photos')">Photos</li>
+        <li onclick="showPage('page3')">Letter</li>
+        <li onclick="showPage('wishPage')">Wish List</li>
+        <li onclick="showPage('promisePage')">Promise</li>
+        <li onclick="showPage('funFacts')">Fun Facts</li>
+        <li onclick="showPage('greetingCard')">Greeting Card 🎁</li>
+        <li onclick="showSecretPassword()">Secret ❤️</li>
+    </ul>
+</nav>
+
+<!-- PASSWORD PAGE -->
+<div id="passwordPage" class="page">
+<h1>🔐 Special Access for Roshani</h1>
+<div class="card">
+<p>Enter your special New Year password (The password is everywhere in your mobile/laptop as well as mine (hope you will crack it)). 🩷</p>
+<input id="pwd" placeholder="Enter Password" />
+<br><br>
+<button class="btn" onclick="unlock()">Unlock ✨</button>
+</div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="page1" class="page hidden">
+<h1>✨ Happy New Year <span id="yearText">2025</span> Roshani ✨</h1>
+<h2 id="typeText"></h2>
+<div class="card">
+<p>You mean more than you know. Let this year be magical for you 💖</p>
+<button class="btn" onclick="showNote()">💝 Open Message</button>
+<p id="note" class="hidden"></p>
+</div>
+</div>
+
+<!-- MESSAGE GENERATOR -->
+<div id="page2" class="page hidden">
+<h1>🌸 Roshani, A Message For You 🌸</h1>
+<div class="card">
+<p id="randomMsg">Tap below to receive a cute message! 💖</p>
+<button class="btn" onclick="generateMsg()">Generate 💌</button>
+</div>
+</div>
+
+<!-- PHOTO GALLERY -->
+<div id="photos" class="page hidden">
+<h1>📸 Beautiful Memories</h1>
+<div class="card">
+<div class="gallery">
+<img src="image1.jpeg" />
+<img src="image2.jpeg" />
+<img src="image3.jpeg" />
+</div>
+</div>
+</div>
+
+<!-- LETTER PAGE -->
+<div id="page3" class="page hidden">
+<h1>💞 A Letter For Roshani 💞</h1>
+<div class="card">
+<p>
+Dear Roshani,<br><br>
+You are the brightest part of every day. Your kindness, your laughter, your strength — everything about you shines beautifully. 🌟💕<br><br>
+2025 will be soft, magical, and full of happiness for you — I know it. You deserve every good thing the universe can offer. 💗<br><br>
+Thank you for being such a beautiful person and an even more beautiful friend. 🥰💖<br><br>
+Happy New Year, Roshani! 🎉✨
+</p>
+</div>
+</div>
+
+<!-- WISH LIST -->
+<div id="wishPage" class="page hidden">
+<h1>🌟 2026 Wish List For You 🌟</h1>
+<div class="card">
+<ul style="text-align:left; font-size:1.2rem; line-height:2;">
+<li>✨ A year full of peace and soft days</li>
+<li>💕 Beautiful memories with loved ones</li>
+<li>🌸 Success in everything you try</li>
+<li>🌙 Nights full of calmness</li>
+<li>💗 A heart that always feels loved</li>
+</ul>
+</div>
+</div>
+
+<!-- PROMISE PAGE -->
+<div id="promisePage" class="page hidden">
+<h1>💖 A Promise For You 💖</h1>
+<div class="card">
+<p>I promise…<br><br>
+To always cheer for you.<br>
+To always believe in you.<br>
+To always wish happiness for you.<br>
+To always be there when days feel heavy.<br><br>
+You deserve a world full of love and softness, Roshani. 🌸💗</p>
+</div>
+</div>
+
+<!-- FUN FACTS -->
+<div id="funFacts" class="page hidden">
+<h1>🥰 Cute Fun Facts About You</h1>
+<div class="card">
+<ul style="text-align:left; font-size:1.2rem; line-height:2;">
+<li>You smile with your whole heart 💕</li>
+<li>You make boring days feel warm ✨</li>
+<li>You talk softly but leave deep impact 🌸</li>
+<li>You are kinder than you think 💗</li>
+<li>You deserve good things — always 🍀</li>
+</ul>
+</div>
+</div>
+
+<!-- GREETING CARD (NEW!) -->
+<div id="greetingCard" class="page hidden">
+<h1>🎁 Your New Year Greeting Card 🎁</h1>
+
+<div class="card-container">
+    <div class="greeting-card" onclick="toggleCard()">
+
+        <div class="card-front">
+            <h2>✨ Happy New Year Roshani ✨</h2>
+            <p>Tap to open your card 🎁</p>
+        </div>
+
+        <div class="card-back">
+            <h3>Dear Roshani,</h3>
+            <p>
+            Wishing you a year filled with  
+            joy, love, soft moments, peaceful nights,  
+            warm memories, success, and magic.  
+            You deserve all the beauty the universe can offer.  
+            <br><br>
+            Happy New Year 2026! 🌟💖  
+            </p>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<!-- SECRET PAGE PASSWORD -->
+<div id="secretPwdPage" class="page hidden">
+<h1>❤️ Secret Page Access</h1>
+<div class="card">
+<p>Enter Secret Password (the password is the time when it was happened like monthdate(hope you will crack it)).</p>
+<input id="secretPwd" placeholder="Enter Secret Password" />
+<br><br>
+<button class="btn" onclick="unlockSecret()">Open Secret ❤️</button>
+</div>
+</div>
+
+<!-- SECRET PAGE -->
+<div id="secretPage" class="page hidden">
+<h1>💗 Secret Message 💗</h1>
+<div class="card">
+<p>This message is only for the most special person — you.  
+Some things are not meant for the world, only for your heart. 💞</p>
+</div>
+</div>
+
+<script>
+/* MUSIC CONTROL */
+const music = document.getElementById('bgMusic');
+document.getElementById('musicBtn').onclick = () => {
+ if(music.paused){music.play();}else{music.pause();}
+}
+
+/* PASSWORD */
+function unlock(){
+ let val = document.getElementById('pwd').value.trim();
+ if(val === "Roshani@256"){
+     document.getElementById('passwordPage').style.display='none';
+     document.getElementById('navbar').classList.remove('hidden');
+     document.getElementById('page1').classList.remove('hidden');
+     launchFireworks();
+     startPetals();
+     smoothYearTransition(); // trigger year animation
+ } else alert("Incorrect password, try again 💗");
+}
+
+/* SECRET PAGE */
+function showSecretPassword(){ showPage('secretPwdPage'); }
+function unlockSecret(){
+ let v = document.getElementById('secretPwd').value.trim();
+ if(v === "sep18"){ showPage('secretPage'); }
+ else alert("Wrong secret password 💗");
+}
+
+/* NAVIGATION */
+function showPage(pg){
+ document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+ document.getElementById(pg).classList.remove('hidden');
+}
+
+/* TYPING EFFECT */
+let text = "For the sweetest girl, Roshani 💖";
+let i = 0;
+function type(){
+ if(i < text.length){
+     document.getElementById('typeText').innerHTML += text.charAt(i);
+     i++;
+     setTimeout(type, 90);
+ }
+}
+type();
+
+/* MESSAGE RANDOMIZER */
+function generateMsg(){
+ let msgs = [
+   "You make every place brighter 💖",
+   "You deserve all the magic this year ✨",
+   "Your smile is literally healing 🌸",
+   "You are stronger than you think 💗",
+   "You make the world softer just by being in it 💕",
+ ];
+ document.getElementById('randomMsg').innerText =
+ msgs[Math.floor(Math.random() * msgs.length)];
+}
+
+/* NOTE OPENER */
+function showNote(){
+ let note = document.getElementById('note');
+ note.innerHTML = "Roshani, may this year bring peace, joy, success and all soft moments you deserve 💞✨";
+ note.classList.remove('hidden');
+}
+
+/* FIREWORKS */
+function launchFireworks(){
+ for(let i=0;i<30;i++){
+     const f=document.createElement('div');
+     f.className='firework';
+     f.style.left=Math.random()*window.innerWidth+'px';
+     f.style.top=Math.random()*window.innerHeight+'px';
+     document.body.appendChild(f);
+     setTimeout(()=>f.remove(),1000);
+ }
+}
+
+/* PETALS */
+function startPetals(){
+ setInterval(()=>{
+     const p=document.createElement('div');
+     p.className='petal';
+     p.style.left=Math.random()*window.innerWidth+'px';
+     p.innerText='🌸';
+     document.body.appendChild(p);
+     setTimeout(()=>p.remove(),6000);
+ },500);
+}
+
+/* GREETING CARD */
+function toggleCard(){
+    document.querySelector(".greeting-card").classList.toggle("open");
+}
+
+/* SMOOTH YEAR TRANSITION */
+function smoothYearTransition(){
+  const yearText = document.getElementById('yearText');
+  yearText.classList.add('fade-out');
+  setTimeout(()=>{
+    yearText.innerText = '2026';
+    yearText.classList.remove('fade-out');
+    yearText.classList.add('fade-in');
+    setTimeout(()=>yearText.classList.remove('fade-in'),1000);
+  },1000);
+}
+
+</script>
+</body>
+</html>
